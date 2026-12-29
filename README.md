@@ -13,7 +13,25 @@
 
 ## English Description
 
-WriteProof is a ready-to-use writing analysis platform for Persian and English text. It detects grammar, spelling, vocabulary, structure, and coherence issues, provides structured scores and explanations, supports automatic text correction, exports Word and PDF files, and keeps a recoverable local archive.
+WriteProof is a commercial-ready writing analysis platform for Persian and English text. It detects grammar, spelling, vocabulary, structure, and coherence issues, provides structured scores and explanations, supports automatic text correction, exports real Word and PDF documents, and keeps a recoverable local archive.
+
+### English Features
+
+- Grammar, spelling, vocabulary, structure, and coherence analysis
+- Persian and English feedback for students and teachers
+- Structured section scores and an overall score
+- Responsive bilingual interface
+- Automatic text correction with copy and export actions
+- Real `.docx` and `.pdf` output
+- Persistent local archive with recovery
+- OpenAI and GapGPT-compatible API providers
+- Desktop settings for provider, model, language, and API key
+- Local Vazirmatn font with no CDN dependency
+- Docker and native desktop support
+
+### Ownership
+
+Copyright belongs to Farshad Akbari Mehr. Personal and commercial use is permitted under the repository license, provided the license remains unchanged and the original copyright notice, attribution links, and [LICENSE](./LICENSE) are preserved.
 
 ## وضعیت مالکیت
 
