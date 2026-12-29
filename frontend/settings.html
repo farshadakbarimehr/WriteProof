@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title data-i18n="settingsTitle">Settings | WriteProof</title>
+  <link rel="stylesheet" href="/static/fonts/vazirmatn.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="settings-main">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow" data-i18n="configuration">Configuration</p>
+        <h1 data-i18n="settings">Settings</h1>
+        <p class="lead" data-i18n="settingsLead">
+          Configure the LLM provider, languages, and connection settings.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="button secondary header-action" href="/archive" data-i18n="archive">Archive</a>
+        <a class="button secondary header-action" href="/" data-i18n="backToAnalysis">Back to analysis</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div id="admin-key-section" class="admin-row">
+        <div>
+          <label for="admin-key" data-i18n="adminApiKey">Admin API key</label>
+          <input id="admin-key" type="password" autocomplete="off">
+        </div>
+        <button id="load-settings" class="button compact secondary" type="button" data-i18n="loadSettings">
+          Load settings
+        </button>
+      </div>
+
+      <form id="settings-form">
+        <div class="form-row two-columns">
+          <div>
+            <label for="provider" data-i18n="llmProvider">LLM provider</label>
+            <select id="provider">
+              <option value="gapgpt">GapGPT</option>
+              <option value="openai">OpenAI</option>
+            </select>
+          </div>
+          <div>
+            <label for="llm-api-key" data-i18n="llmApiKey">LLM API key</label>
+            <input id="llm-api-key" type="password" autocomplete="off" maxlength="4096">
+            <small id="key-hint" data-i18n="keyHint">Leave blank to keep the stored key.</small>
+          </div>
+        </div>
+
+        <label for="model-select" data-i18n="model">Model</label>
+        <div class="model-picker">
+          <select id="model-select" aria-describedby="model-help">
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="custom" data-i18n="customModel">مدل سفارشی...</option>
+          </select>
+          <input id="model" value="gpt-4o" maxlength="200" required aria-label="Custom model" data-i18n-placeholder="customModelPlaceholder">
+        </div>
+        <small id="model-help" data-i18n="modelHelp">Choose a listed model or select “Custom model” and type an ID.</small>
+
+        <label for="base-url" data-i18n="baseUrl">Base URL</label>
+        <input id="base-url" type="url" value="https://api.gapgpt.ir/v1" required>
+
+        <div class="form-row two-columns">
+          <div>
+            <label for="ui-language" data-i18n="interfaceLanguage">Interface language</label>
+            <select id="ui-language">
+              <option value="en" data-i18n="english">English</option>
+              <option value="fa" data-i18n="persian">Persian</option>
+            </select>
+          </div>
+          <div>
+            <label for="native-language" data-i18n="feedbackLanguage">Feedback language</label>
+            <select id="native-language">
+              <option value="fa" data-i18n="persian">Persian</option>
+              <option value="en" data-i18n="english">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="save-settings" type="submit" data-i18n="saveSettings">Save settings</button>
+          <button id="test-connection" class="button secondary" type="button" data-i18n="testConnection">
+            Test connection
+          </button>
+        </div>
+        <div id="settings-status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <footer>
+      <span class="copyright-mark" aria-hidden="true">©</span>
+      <span>2026</span>
+      <span aria-hidden="true"> · </span>
+      <span data-i18n="copyrightPrefix">All rights reserved by</span>
+      <a class="owner-link" href="https://famhub.ir/about-me" target="_blank" rel="noopener noreferrer" data-i18n="ownerName">Farshad Akbari Mehr</a>
+    </footer>
+  </main>
+  <script src="/static/i18n.js" defer></script>
+  <script src="/static/settings.js" defer></script>
+</body>
+</html>
+

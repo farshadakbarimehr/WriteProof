@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title data-i18n="archiveTitle">Archive | WriteProof</title>
+  <link rel="stylesheet" href="/static/fonts/vazirmatn.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="archive-main">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow" data-i18n="appEyebrow">Writing assistant</p>
+        <h1 data-i18n="archive">Archive</h1>
+        <p class="lead" data-i18n="archiveLead">Restore previously analyzed or corrected writing.</p>
+      </div>
+      <div class="header-actions">
+        <a class="button secondary header-action" href="/" data-i18n="backToAnalysis">Back to analysis</a>
+        <a class="button secondary header-action" href="/settings" data-i18n="settings">Settings</a>
+      </div>
+    </header>
+
+    <div id="admin-key-section" class="admin-row card archive-auth">
+      <div>
+        <label for="archive-admin-key" data-i18n="adminApiKey">Admin API key</label>
+        <input id="archive-admin-key" type="password" autocomplete="off">
+      </div>
+      <button id="load-archive" class="button compact secondary" type="button" data-i18n="loadArchive">
+        Load archive
+      </button>
+    </div>
+
+    <div class="archive-layout">
+      <section class="card archive-list-card">
+        <h2 data-i18n="archive">Archive</h2>
+        <div id="archive-list" class="archive-list"></div>
+        <p id="archive-empty" class="muted" hidden data-i18n="noArchive">No archived work yet.</p>
+      </section>
+      <section class="card archive-detail-card">
+        <h2 data-i18n="results">Results</h2>
+        <div id="archive-detail" class="archive-detail"></div>
+        <button id="restore-archive" class="button action-button" type="button" hidden data-i18n="restore">
+          Restore in editor
+        </button>
+      </section>
+    </div>
+    <div id="archive-status" class="status" role="status" aria-live="polite"></div>
+    <footer>
+      <span class="copyright-mark" aria-hidden="true">©</span>
+      <span>2026</span>
+      <span aria-hidden="true"> · </span>
+      <span data-i18n="copyrightPrefix">All rights reserved by</span>
+      <a class="owner-link" href="https://famhub.ir/about-me" target="_blank" rel="noopener noreferrer" data-i18n="ownerName">Farshad Akbari Mehr</a>
+    </footer>
+  </main>
+  <script src="/static/i18n.js" defer></script>
+  <script src="/static/archive.js" defer></script>
+</body>
+</html>
+
