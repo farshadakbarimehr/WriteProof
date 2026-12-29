@@ -11,6 +11,10 @@
 
 سامانه تجاری و آماده بهره‌برداری برای تحلیل متن فارسی و انگلیسی، تشخیص خطاهای زبانی، امتیازدهی ساخت‌یافته و ارائه بازخورد متناسب با یادگیرنده یا مدرس.
 
+## English Description
+
+WriteProof is a ready-to-use writing analysis platform for Persian and English text. It detects grammar, spelling, vocabulary, structure, and coherence issues, provides structured scores and explanations, supports automatic text correction, exports Word and PDF files, and keeps a recoverable local archive.
+
 ## وضعیت مالکیت
 
 حق نشر این نرم‌افزار متعلق به **فرشاد اکبری مهر** است. هر شخص یا سازمان می‌تواند برای استفاده شخصی یا تجاری از نرم‌افزار استفاده، آن را توسعه و بازتوزیع کند، به شرط آنکه مجوز اصلی تغییر نکند و نام، سال، نشان حق نشر و لینک‌های رسمی مالک حفظ شوند. اطلاعات سازنده در [famhub.ir](https://famhub.ir) و [صفحه درباره من](https://famhub.ir/about-me) و شروط کامل در [LICENSE](./LICENSE) آمده است.
