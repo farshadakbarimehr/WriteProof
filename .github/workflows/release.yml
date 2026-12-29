@@ -1,0 +1,94 @@
+name: Build and publish desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - name: دریافت سورس
+        uses: actions/checkout@v4
+
+      - name: راه‌اندازی Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: نصب وابستگی‌ها
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: ساخت macOS DMG
+        run: |
+          pyinstaller --noconfirm --clean packaging/macos.spec
+          hdiutil create -volname "WriteProof" -srcfolder dist/WriteProof.app -ov -format UDZO dist/WriteProof-macOS.dmg
+
+      - name: بارگذاری بسته macOS
+        uses: actions/upload-artifact@v4
+        with:
+          name: WriteProof-macOS
+          path: dist/WriteProof-macOS.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: دریافت سورس
+        uses: actions/checkout@v4
+
+      - name: راه‌اندازی Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: نصب وابستگی‌ها
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: ساخت اجرایی ویندوز
+        shell: pwsh
+        run: pyinstaller --noconfirm --clean packaging/windows.spec
+
+      - name: نام‌گذاری خروجی
+        shell: pwsh
+        run: Copy-Item dist/WriteProof.exe dist/WriteProof-Windows.exe
+
+      - name: بارگذاری بسته ویندوز
+        uses: actions/upload-artifact@v4
+        with:
+          name: WriteProof-Windows
+          path: dist/WriteProof-Windows.exe
+
+  publish-release:
+    needs: [build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت بسته macOS
+        uses: actions/download-artifact@v4
+        with:
+          name: WriteProof-macOS
+          path: release
+
+      - name: دریافت بسته ویندوز
+        uses: actions/download-artifact@v4
+        with:
+          name: WriteProof-Windows
+          path: release
+
+      - name: انتشار روی GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: WriteProof ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            release/WriteProof-macOS.dmg
+            release/WriteProof-Windows.exe

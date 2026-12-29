@@ -2,6 +2,13 @@
 
 > Writing correction and feedback for language learners — structured errors, scores, and explanations in seconds
 
+## دانلود نسخه‌های آماده
+
+- [نسخه macOS (.dmg)](https://github.com/farshadakbarimehr/WriteProof/releases/latest/download/WriteProof-macOS.dmg)
+- [نسخه ویندوز (.exe)](https://github.com/farshadakbarimehr/WriteProof/releases/latest/download/WriteProof-Windows.exe)
+
+برای دانلود مستقیم، صفحه کامل [انتشارها و نسخه‌های آماده](https://github.com/farshadakbarimehr/WriteProof/releases) را ببینید. بدون نصب Python یا دانلود سورس پروژه می‌توانید این نسخه‌ها را اجرا کنید.
+
 سامانه تجاری و آماده بهره‌برداری برای تحلیل متن فارسی و انگلیسی، تشخیص خطاهای زبانی، امتیازدهی ساخت‌یافته و ارائه بازخورد متناسب با یادگیرنده یا مدرس.
 
 ## وضعیت مالکیت

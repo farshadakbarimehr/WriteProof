@@ -75,7 +75,7 @@ coll = COLLECT(
 app = BUNDLE(
     coll,
     name="WriteProof.app",
-    icon="icon.icns",
+    icon=str(project_root / "packaging" / "icon.icns"),
     bundle_identifier="com.famhub.writeproof",
 )
 
